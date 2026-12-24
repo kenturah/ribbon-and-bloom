@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout | Ribbon &amp; Bloom</title>
+<meta name="description" content="Tell us where it’s going and how you’d like to pay.">
+<meta property="og:title" content="Checkout | Ribbon &amp; Bloom">
+<meta property="og:description" content="Tell us where it’s going and how you’d like to pay.">
+<meta property="og:image" content="assets/img/scenes/hero-ribbon.webp">
+<meta name="theme-color" content="#A62B30">
+<link rel="icon" href="assets/img/brand/favicon.png">
+<link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/build.css">
+</head>
+<body data-page="checkout">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main">
+<section class="titlebar"><div class="wrap"><h1>Checkout</h1></div></section>
+<section><div class="wrap co" id="co">
+  <form id="co-form">
+    <h2>Your details</h2>
+    <div class="two"><label class="fld">Your name<input name="name" id="c-name" autocomplete="name"><span class="err" id="e-name"></span></label><label class="fld">Your phone number<input name="phone" id="c-phone" type="tel" autocomplete="tel" inputmode="tel"><span class="err" id="e-phone"></span></label></div>
+    <label class="fld">Email <small id="mail-need">(optional)</small><input name="email" id="c-email" type="email" autocomplete="email"><span class="err" id="e-email"></span></label>
+    <h2>Where it’s going</h2>
+    <div class="choice" id="zones" role="radiogroup" aria-label="Delivery area" style="margin-bottom:20px"></div>
+    <label class="fld">Who should we hand it to?<input name="to" id="c-to" autocomplete="off"><span class="err" id="e-to"></span></label>
+    <label class="fld">Full delivery address<textarea name="address" id="c-address" rows="3" autocomplete="street-address"></textarea><span class="err" id="e-address"></span></label>
+    <div class="two"><label class="fld">Preferred date <small>(optional)</small><input name="date" id="date" type="date"></label><label class="fld">Anything we should know? <small>(optional)</small><input name="extra" id="c-extra" placeholder="It’s a surprise, call me first"></label></div>
+    <h2>How you’d like to pay</h2>
+    <div class="choice" role="radiogroup" aria-label="Payment" id="pays">
+      <label><input type="radio" name="pay" value="whatsapp" checked><span class="slot" data-icon="whatsapp"></span><b>Order on WhatsApp</b><small>We write the order out for you. You press send, we confirm and agree payment.</small></label>
+      <label><input type="radio" name="pay" value="bank"><span class="slot" data-icon="bank"></span><b>Bank transfer</b><small>See the account details, transfer, then send us the proof.</small></label>
+      <label><input type="radio" name="pay" value="paystack"><span class="slot" data-icon="pay"></span><b>Paystack</b><small>Pay now by card, transfer or USSD.</small></label>
+    </div>
+    <p class="err" id="pay-err" role="alert"></p>
+    <button class="btn full send" id="send">Send my order on WhatsApp</button>
+  </form>
+  <aside class="plain" id="sum" aria-label="Your order"></aside>
+</div></section>
+<style>.slot{display:contents}</style>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/config.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/site.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>

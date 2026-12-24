@@ -1,0 +1,30 @@
+/* RIBBON & BLOOM DESIGN TOKENS. Change a colour, font or gap here and every page follows. */
+@font-face{font-family:Gloock;src:url(../assets/fonts/gloock.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122}
+@font-face{font-family:Gloock;src:url(../assets/fonts/gloock-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+20A0-20C0}
+@font-face{font-family:"Plus Jakarta Sans";src:url(../assets/fonts/jakarta.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122}
+@font-face{font-family:"Plus Jakarta Sans";src:url(../assets/fonts/jakarta-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+20A0-20C0}
+:root{
+  color-scheme:light;
+  /* colours and their jobs */
+  --ribbon:#A62B30;        /* buttons, active states, the hero */
+  --ribbon-deep:#84191E;   /* hover, footer */
+  --ribbon-text:#A62B30;   /* red text and icons on the page ground */
+  --gold:#C39A4E;          /* small accents only */
+  --rose:#EBD3D1;          /* soft fills */
+  --ground:#FAF7F2;        /* page */
+  --band:#F1E9E0;          /* alternate sections */
+  --surface:#FFFFFF;       /* cards, windows */
+  --ink:#2E2421;           /* headings and body */
+  --soft:#66564F;          /* secondary text, still 6:1 on ground */
+  --line:#E0D5CA;
+  --on-red:#FFF6EE;
+  /* type */
+  --display:Gloock,"Iowan Old Style",Georgia,serif;
+  --body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* rhythm */
+  --wrap:1280px; --gut:clamp(16px,4vw,40px); --sec:clamp(56px,8vw,104px);
+  --r-s:8px; --r:14px; --r-l:22px;
+  --bar:76px;
+}
+/* phones and tablets follow the device's dark setting; computers stay light */
+@media (prefers-color-scheme:dark) and (hover:none){:root{color-scheme:dark;--ribbon:#B5353A;--ribbon-deep:#5E1216;--ribbon-text:#F0A09F;--gold:#D9B56C;--rose:#4A2A2A;--ground:#1C1513;--band:#261C19;--surface:#2C211D;--ink:#F7EEE6;--soft:#C9B8AD;--line:#46362F}}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact | Ribbon &amp; Bloom</title>
+<meta name="description" content="Message Ribbon &amp; Bloom on WhatsApp, call, or find us on Instagram.">
+<meta property="og:title" content="Contact | Ribbon &amp; Bloom">
+<meta property="og:description" content="Message Ribbon &amp; Bloom on WhatsApp, call, or find us on Instagram.">
+<meta property="og:image" content="assets/img/scenes/hero-ribbon.webp">
+<meta name="theme-color" content="#A62B30">
+<link rel="icon" href="assets/img/brand/favicon.png">
+<link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="contact">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main">
+<section class="titlebar"><div class="wrap"><h1>Talk to us</h1><p>WhatsApp is quickest. Tell us who the gift is for and when you need it.</p></div></section>
+<section><div class="wrap sidebyside top">
+  <ul class="ways" id="ways"></ul>
+  <form class="plain" data-wa-form="Hello Ribbon &amp; Bloom.">
+    <h2 style="font-size:1.9rem;margin-bottom:20px">Send a message</h2>
+    <label class="fld">Your name<input name="n" id="m-name" data-label="Name" required autocomplete="name"><span class="err"></span></label>
+    <label class="fld">Your message<textarea name="m" id="m-msg" data-label="Message" rows="5" required></textarea><span class="err"></span></label>
+    <button class="btn full" data-icon="whatsapp">Send on WhatsApp</button>
+    <p class="sent" role="status" hidden style="background:var(--rose);border-radius:14px;padding:14px 18px;margin-top:16px"></p>
+  </form>
+</div></section>
+<script>document.addEventListener("DOMContentLoaded",function(){var c=RB_CONFIG,e=RB.esc,r=function(i,h,t){return'<li>'+RB.icon(i)+'<div><h3>'+h+'</h3><p>'+t+'</p></div></li>'};document.getElementById("ways").innerHTML=r("whatsapp","WhatsApp",'<a href="'+RB.wa()+'">'+e(c.phoneDisplay)+'</a>')+r("phone","Call",'<a href="tel:+'+e(c.whatsapp)+'">'+e(c.phoneDisplay)+'</a>')+(c.email?r("card","Email",'<a href="mailto:'+e(c.email)+'">'+e(c.email)+'</a>'):"")+r("instagram","Instagram",'<a href="'+e(c.instagram)+'">'+e(c.instagramHandle)+'</a>')+r("pin","Where we are",e(c.address||c.city)+". We deliver across Nigeria.")+r("clock","Open",e(c.hours))})</script>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/config.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/site.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>
