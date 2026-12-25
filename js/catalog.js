@@ -79,7 +79,7 @@
 
     { id: "diary-flask-set", n: "Diary, pen and flask set", c: "desk", p: 19000, s: 9, f: ["work", "him", "her"], m: ["thank", "proud"], d: "A leather-look diary, a pen and a matching flask, boxed together.", o: [{ n: "Colour", v: ["Brown", "Black", "Blue", "Green", "Grey", "Red"] }] },
     { id: "selfie-stand", n: "Phone tripod with remote", c: "desk", p: 7000, s: 3, f: ["her", "him"], m: ["celebrate", "proud"], d: "Stretches to 1.7m, with a fill light and a Bluetooth remote.", o: [{ n: "Colour", v: ["Black", "Pink", "White"] }] },
-    { id: "phone-stand", n: "Folding phone stand", c: "desk", p: 3200, s: 1, f: ["work", "him", "her"], m: ["thank"], d: "Folds flat, holds a phone at any angle.", o: [{ n: "Colour", v: ["Pink", "White", "Black", "Mint"] }] },
+    { id: "phone-stand", n: "Folding phone stand", c: "desk", p: 3200, s: 1, f: ["work", "him", "her"], m: ["thank"], d: "Folds flat, holds a phone at any angle.", o: [{ n: "Colour", v: ["Black", "White", "Pink", "Mint"] }] },
 
     { id: "sleeveless-set", n: "Sleeveless top and shorts", c: "mens", p: 19000, s: 6, f: ["him"], m: ["love", "celebrate"], d: "A relaxed two-piece for warm weekends.", o: [{ n: "Colour", v: ["Brown", "Black", "White"] }, { n: "Size", v: ["XL", "2XL", "3XL"] }] },
     { id: "polo-short-set", n: "Round-neck top and shorts", c: "mens", p: 20000, s: 6, f: ["him"], m: ["love", "celebrate"], d: "A printed two-piece with a drawstring waist.", o: [{ n: "Colour", v: ["Brown", "Khaki", "White"] }, { n: "Size", v: ["XL", "2XL", "3XL"] }] },
