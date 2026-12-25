@@ -23,6 +23,10 @@ Add `hide: true` to its line in `js/catalog.js`. Ready gifts that contain it dis
 2. In Vercel, Project > Settings > Environment Variables, add `PAYSTACK_SECRET_KEY` with the **secret** key. Never put it in the code.
 3. Redeploy and make a test payment. `api/verify-payment.js` checks the payment and the amount on the server. It only runs on Vercel, not in Live Server.
 
+## Branches and Vercel
+- Every push to a branch other than `main` gets its own preview link in Vercel.
+- Merging into `main` updates the live site.
+
 ## Before launch
 - Client confirms every price, and replaces the stand-in photos
 - Bank details, delivery fees and times, opening hours, returns window
