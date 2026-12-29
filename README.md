@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript. No build step: open the folder in VS Code and us
 | Colours, fonts, spacing | `css/tokens.css` |
 | Photos | `assets/img/products/<product id>.webp`, square, about 800 x 800 |
 
-Text in `[square brackets]` is waiting for the client. Search the project for `[` + a capital letter to find it (config.js and delivery.html).
+Text in `[square brackets]` in `js/config.js` is waiting for the client. Visitors never see it: the page says "we confirm it with you" until you fill it in.
 
 ## Replace a stand-in photo
 Products marked `stand: 1` in `js/catalog.js` use free Unsplash photos. Save her photo over the file with the same name, then delete `stand: 1`.

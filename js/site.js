@@ -6,6 +6,8 @@
   var $$ = RB.$$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = RB.esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var money = RB.money = function (n) { return "₦" + Math.round(n).toLocaleString("en-NG"); };
+  /* "[Still waiting]" values from config.js are never shown to a visitor */
+  RB.known = function (v) { return /^\s*\[/.test(v || "") ? "" : v || ""; };
   RB.plural = function (n, w) { return n + " " + w + (n === 1 ? "" : "s"); };
 
   /* ---------- icons: one line weight, drawn here ---------- */
@@ -186,6 +188,7 @@
     '<div><h3>Talk to us</h3><ul><li><a href="' + RB.wa() + '">WhatsApp ' + esc(CFG.phoneDisplay) + "</a></li>" + (CFG.email ? '<li><a href="mailto:' + esc(CFG.email) + '">' + esc(CFG.email) + "</a></li>" : "") + '<li><a href="' + esc(CFG.instagram) + '">Instagram ' + esc(CFG.instagramHandle) + "</a></li><li>" + esc(CFG.address || CFG.city) + '</li></ul></div></div><div class="wrap foot-b"><span>© ' + new Date().getFullYear() + " " + esc(CFG.name) + '</span><span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></div>';
 
   $$("[data-cfg]").forEach(function (e) { e.textContent = CFG[e.dataset.cfg] || ""; });
+  $$("[data-time]").forEach(function (e) { var z = CFG.delivery.find(function (x) { return x.id === e.dataset.time; }), t = z && RB.known(z.time); if (t) { e.textContent = z.label + ": " + t; e.hidden = false; } });
   $$("[data-wa]").forEach(function (e) { e.href = RB.wa(e.dataset.wa); });
   $$("[data-icon]").forEach(function (e) { e.innerHTML = icon(e.dataset.icon) + e.innerHTML; });
   cart.paint();
