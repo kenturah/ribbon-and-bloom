@@ -9,6 +9,11 @@
     name: "Ribbon & Bloom",
     tagline: "Gifting moments that bloom",
 
+    // Dashboard database (Supabase > Project Settings > API Keys). Empty = the dashboard runs in practice mode.
+    // Only the PUBLISHABLE key goes here. Never the secret or service_role key.
+    supabaseUrl: "https://ijpgspmdpsbxpnguhnzs.supabase.co", // https://xxxxxxxx.supabase.co
+    supabaseKey: "sb_publishable_JBXHIiDX9a6uRj2wgqNEJw_ZibN95jY", // sb_publishable_...
+
     // Contact
     phoneDisplay: "0816 868 4003",
     whatsapp: "2348168684003",            // country code first, no + or spaces

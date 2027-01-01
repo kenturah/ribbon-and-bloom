@@ -1,25 +1,34 @@
-// Runs on Vercel, not in the browser. Asks Paystack whether a payment really happened
-// and checks the amount against OUR prices, so nobody can pay ₦100 for a ₦50,000 box.
-// Set PAYSTACK_SECRET_KEY in Vercel > Project > Settings > Environment Variables.
+// Runs on Vercel, not in the browser. Asks Paystack whether a payment really happened,
+// checks the amount against the order WE saved, then marks that order paid.
+// Needs two secrets in Vercel > Project > Settings > Environment Variables:
+//   PAYSTACK_SECRET_KEY   from Paystack
+//   SUPABASE_SECRET_KEY   from Supabase (sb_secret_...). Never put either in the code.
 require("../js/config.js");
-require("../js/catalog.js");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ paid: false });
-  const secret = process.env.PAYSTACK_SECRET_KEY;
-  if (!secret) return res.status(503).json({ paid: false, reason: "not configured" });
+  const cfg = globalThis.RB_CONFIG, paystack = process.env.PAYSTACK_SECRET_KEY, key = process.env.SUPABASE_SECRET_KEY;
+  if (!paystack || !key || !cfg.supabaseUrl) return res.status(503).json({ paid: false, reason: "not configured" });
 
-  const { reference, cart, zone } = req.body || {};
-  const C = globalThis.RB_CATALOG, area = globalThis.RB_CONFIG.delivery.find((z) => z.id === zone);
-  const lineOk = (l) => l && (l.t === "box" ? C.box(l.c) && Array.isArray(l.it) && l.it.length && l.it.every((i) => i && C.product(i.id)) : C.product(l.id));
-  if (!/^[\w.=-]{4,100}$/.test(reference || "") || !Array.isArray(cart) || !cart.length || !cart.every(lineOk) || !area) return res.status(400).json({ paid: false });
+  const reference = String((req.body || {}).reference || "");
+  if (!/^RB-[A-Z0-9]{6,12}$/.test(reference)) return res.status(400).json({ paid: false });
+  const url = cfg.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/orders?ref=eq." + reference;
+  const headers = { apikey: key, "Content-Type": "application/json" };
+  if (key.startsWith("eyJ")) headers.Authorization = "Bearer " + key; // older style of key
 
   try {
-    const r = await fetch("https://api.paystack.co/transaction/verify/" + encodeURIComponent(reference), { headers: { Authorization: "Bearer " + secret } });
+    const found = await fetch(url + "&select=subtotal,delivery_fee", { headers });
+    if (!found.ok) throw new Error("orders " + found.status);
+    const order = (await found.json())[0];
+    if (!order) return res.status(404).json({ paid: false });
+    const r = await fetch("https://api.paystack.co/transaction/verify/" + reference, { headers: { Authorization: "Bearer " + paystack } });
     const t = (await r.json()).data || {};
-    const due = Math.round((C.total(cart) + (area.fee || 0)) * 100);
-    return res.status(200).json({ paid: t.status === "success" && t.currency === "NGN" && t.amount >= due });
+    const due = (order.subtotal + (order.delivery_fee || 0)) * 100;
+    const paid = t.status === "success" && t.currency === "NGN" && t.reference === reference && t.amount >= due;
+    if (paid) { const up = await fetch(url, { method: "PATCH", headers, body: JSON.stringify({ paid: true }) }); if (!up.ok) console.error("could not mark paid", reference, up.status); }
+    return res.status(200).json({ paid });
   } catch (e) {
+    console.error("verify payment:", e.message);
     return res.status(502).json({ paid: false });
   }
 };

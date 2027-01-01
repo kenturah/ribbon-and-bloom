@@ -1,6 +1,8 @@
 /* ============================================================
    CATALOGUE: products, packaging and ready-made gifts.
-   ALL PRICES ARE DRAFTS until the client confirms them.
+   THE STARTING LIST. Once the database is connected the shop reads the
+   database instead, and she changes everything in the dashboard (admin.html).
+   ALL PRICES HERE ARE DRAFTS.
 
    Each product:
      id     also the photo name: assets/img/products/<id>.webp
@@ -10,6 +12,7 @@
      d      description     o   choices, e.g. [{ n:"Colour", v:["Pink","Blue"] }]
      stand  true = the photo is a stand-in, replace with her own
      hide   true = take it off the site without deleting it
+     sold   true = show it as sold out
    ============================================================ */
 (function (root) {
   var CATS = [
@@ -113,11 +116,38 @@
     { id: "money-and-roses", n: "Money and Roses", c: "money-box", rib: "gold", f: ["her", "couple"], o: ["congrats", "birthday"], it: ["money-bouquet", "pink-rose-bouquet", "crystal-perfume"], d: "A money bouquet, a rose bouquet and a cut-glass perfume. You choose the cash." }
   ];
 
+  /* ---- the same data as database rows. The dashboard, the database and this file all meet here ---- */
+  var str = function (v) { return v == null ? "" : String(v); }, order = function (a, b) { return (a.sort || 0) - (b.sort || 0); };
+  var ROWS = {
+    products: P.map(function (p, i) { return { id: p.id, name: p.n, category: p.c, price: p.p, space: p.s, suits: p.f, says: p.m, description: p.d, options: p.o || [], image: "assets/img/products/" + p.id + ".webp", stand_in: !!p.stand, sold_out: !!p.sold, hidden: !!p.hide, sort: (i + 1) * 10 }; }),
+    packaging: BOXES.map(function (b, i) { return { id: b.id, name: b.n, price: b.p, holds: b.cap, look: b.look, description: b.d, image: "assets/img/products/" + b.id + ".webp", stand_in: !!b.stand, sort: (i + 1) * 10 }; }),
+    gifts: GIFTS.map(function (g, i) { return { id: g.id, name: g.n, description: g.d, packaging: g.c, ribbon: g.rib, suits: g.f, occasions: g.o, items: g.it, hidden: !!g.hide, sort: (i + 1) * 10 }; }),
+    settings: {}
+  };
   var by = function (list, id) { return list.find(function (x) { return x.id === id; }); };
-  P = P.filter(function (x) { return !x.hide; });
+
   var C = {
-    CATS: CATS, WHO: WHO, OCC: OCC, FEELINGS: FEELINGS, PRODUCTS: P, BOXES: BOXES,
-    GIFTS: GIFTS.filter(function (g) { return g.it.every(function (i) { return by(P, i); }); }),
+    CATS: CATS, WHO: WHO, OCC: OCC, FEELINGS: FEELINGS, ROWS: ROWS,
+    /* swap in live rows: { products, packaging, gifts, settings } */
+    use: function (d) {
+      if (!d || !d.products || !d.products.length || !d.packaging || !d.packaging.length) d = ROWS;
+      P = d.products.filter(function (r) { return !r.hidden && by(CATS, r.category); }).sort(order).map(function (r) {
+        return { id: r.id, n: str(r.name), c: r.category, p: +r.price || 0, s: +r.space || 0, f: r.suits || [], m: r.says || [], d: str(r.description), o: r.options && r.options.length ? r.options : null, img: r.image, stand: r.stand_in, sold: r.sold_out };
+      });
+      BOXES = d.packaging.slice().sort(order).map(function (r) { return { id: r.id, n: str(r.name), p: +r.price || 0, cap: r.holds, look: r.look, d: str(r.description), img: r.image, stand: r.stand_in }; });
+      GIFTS = (d.gifts || []).filter(function (r) { return !r.hidden && by(BOXES, r.packaging) && r.items.length && r.items.every(function (i) { return by(P, i) && !by(P, i).sold; }); }).sort(order).map(function (r) {
+        return { id: r.id, n: str(r.name), d: str(r.description), c: r.packaging, rib: r.ribbon, f: r.suits || [], o: r.occasions || [], it: r.items };
+      });
+      C.PRODUCTS = P; C.BOXES = BOXES; C.GIFTS = GIFTS; C.MAXCAP = Math.max.apply(null, BOXES.map(function (b) { return b.cap; }));
+      var S = d.settings || {}, G = root.RB_CONFIG;
+      if (G) {
+        ["phoneDisplay", "whatsapp", "email", "address", "hours"].forEach(function (k) { if (S[k] != null && (S[k] !== "" || k === "email" || k === "address" || k === "hours")) G[k] = str(S[k]); });
+        if (S.bank) ["bank", "number", "holder"].forEach(function (k) { G.bank[k] = str(S.bank[k]); });
+        G.delivery.forEach(function (z) { var x = (S.delivery || {})[z.id]; if (x) { z.fee = x.fee == null || x.fee === "" ? null : +x.fee; z.time = str(x.time); } });
+        G.budgets.forEach(function (b) { var x = (S.budgets || {})[b.id]; if (x) { b.min = +x.min || 0; b.max = x.max ? +x.max : null; } });
+      }
+      return C;
+    },
     product: function (id) { return by(P, id); }, box: function (id) { return by(BOXES, id); }, gift: function (id) { return by(GIFTS, id); },
     defaults: function (id) { var o = {}; ((by(P, id) || {}).o || []).forEach(function (x) { o[x.n] = x.v[0]; }); return o; },
     /* ---- sums: used by the pages AND by the server when it checks a card payment ---- */
@@ -134,6 +164,5 @@
     fit: function (space) { return BOXES.filter(function (b) { return b.cap >= space && b.id !== "money-box"; }).sort(function (a, b) { return a.cap - b.cap; })[0]; },
     giftLine: function (g) { return { t: "box", title: g.n, gift: g.id, c: g.c, it: g.it.map(function (i) { return { id: i, o: C.defaults(i), q: 1 }; }), rib: g.rib, name: "", note: "", from: "", q: 1 }; }
   };
-  C.MAXCAP = Math.max.apply(null, BOXES.map(function (b) { return b.cap; }));
-  root.RB_CATALOG = C;
+  root.RB_CATALOG = C.use(ROWS);
 })(typeof globalThis !== "undefined" ? globalThis : window);

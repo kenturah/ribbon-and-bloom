@@ -36,8 +36,8 @@
   var bow = RB.bow = function () {
     return '<svg class="bow" viewBox="0 0 120 84" aria-hidden="true"><path class="t" d="M56 38 34 80l12-3 8 6 9-40zM64 38l22 42-12-3-8 6-9-40z"/><path class="l" d="M58 34C44 8 8-2 8 24c0 24 34 26 50 14zM62 34c14-26 50-36 50-10 0 24-34 26-50 14z"/><path class="s" d="M56 34C44 18 22 12 20 24c0 10 22 14 36 11zM64 34c12-16 34-22 36-10 0 10-22 14-36 11z"/><rect class="k" x="50" y="25" width="20" height="21" rx="7"/></svg>';
   };
-  RB.src = function (id) { return IMG + (id.indexOf("/") > 0 ? id : "products/" + id) + ".webp"; };
-  var img = RB.img = function (id, alt, eager) { return '<img src="' + RB.src(id) + '" alt="' + esc(alt || "") + '" width="800" height="800" decoding="async"' + (eager ? "" : ' loading="lazy"') + ">"; };
+  RB.src = function (id) { var p = C.product(id) || C.box(id); return p && /^(https:\/\/|assets\/|data:image\/)/.test(p.img || "") ? p.img : IMG + (id.indexOf("/") > 0 ? id : "products/" + id) + ".webp"; };
+  var img = RB.img = function (id, alt, eager) { return '<img src="' + esc(RB.src(id)) + '" alt="' + esc(alt || "") + '" width="800" height="800" decoding="async"' + (eager ? "" : ' loading="lazy"') + ">"; };
 
   /* ---------- links between pages can carry a choice, e.g. shop.html?cat=perfume ---------- */
   RB.params = function () {
@@ -83,8 +83,9 @@
 
   /* ---------- cards ---------- */
   RB.card = function (p, q, note) {
-    return '<article class="card" data-item="' + p.id + '"><button class="card-hit" data-view="' + p.id + '" aria-label="See ' + esc(p.n) + '"></button><div class="pic">' + img(p.id, p.n) + (note ? '<span class="flag">' + esc(note) + "</span>" : "") + '</div><div class="card-t"><h3>' + esc(p.n) + "</h3><p class=\"price\">" + (p.o && p.o[0].add ? "From " : "") + money(p.p) + "</p></div>" +
-      (q ? '<div class="stepper-q"><button data-less="' + p.id + '" aria-label="One less ' + esc(p.n) + '">' + icon("minus") + "</button><b>" + q + '</b><button data-add="' + p.id + '" aria-label="One more ' + esc(p.n) + '">' + icon("plus") + "</button></div>" : '<button class="add" data-add="' + p.id + '" aria-label="Add ' + esc(p.n) + '">' + icon("plus") + "</button>") + "</article>";
+    if (p.sold) note = "Sold out";
+    return '<article class="card" data-item="' + p.id + '"><button class="card-hit" data-view="' + p.id + '" aria-label="See ' + esc(p.n) + '"></button><div class="pic">' + img(p.id, p.n) + (note ? '<span class="flag">' + esc(note) + "</span>" : "") + '</div><div class="card-t"><h3>' + esc(p.n) + "</h3><p class=\"price\">" + (p.o && p.o.some(function (x) { return x.add; }) ? "From " : "") + money(p.p) + "</p></div>" +
+      (p.sold && !q ? "" : q ? '<div class="stepper-q"><button data-less="' + p.id + '" aria-label="One less ' + esc(p.n) + '">' + icon("minus") + "</button><b>" + q + '</b><button data-add="' + p.id + '" aria-label="One more ' + esc(p.n) + '">' + icon("plus") + "</button></div>" : '<button class="add" data-add="' + p.id + '" aria-label="Add ' + esc(p.n) + '">' + icon("plus") + "</button>") + "</article>";
   };
   RB.giftCard = function (g) {
     var l = C.giftLine(g);
@@ -112,7 +113,7 @@
     var p = C.product(id); if (!p) return; act = act || { label: "Add to cart", go: function (o) { cart.addItem(id, o); RB.toast(p.n + " is in your cart", "View cart"); } };
     var o = C.defaults(id), cat = C.CATS.find(function (c) { return c.id === p.c; });
     var d = RB.dialog('<div class="split"><div class="pic">' + img(id, p.n, true) + '</div><form class="win-t"><p class="soft">' + esc(cat.n) + "</p><h2>" + esc(p.n) + '</h2><p class="price big">' + money(C.unit({ id: id, o: o })) + "</p><p>" + esc(p.d) + "</p>" + picker(p, o) +
-      (p.s === 0 ? '<p class="hint">' + icon("van") + "Travels beside the box, so it never takes up space inside.</p>" : "") + '<div class="row"><button class="btn">' + esc(act.label) + "</button>" + (act.build === false ? "" : '<a class="btn line" href="build.html?add=' + id + '">Put it in a box</a>') + "</div></form></div>", "wide", p.n);
+      (p.s === 0 ? '<p class="hint">' + icon("van") + "Travels beside the box, so it never takes up space inside.</p>" : "") + '<div class="row"><button class="btn"' + (p.sold ? " disabled" : "") + ">" + (p.sold ? "Sold out" : esc(act.label)) + "</button>" + (act.build === false || p.sold ? "" : '<a class="btn line" href="build.html?add=' + id + '">Put it in a box</a>') + "</div></form></div>", "wide", p.n);
     var f = $("form", d); f.addEventListener("change", function () { new FormData(f).forEach(function (v, k) { o[k] = v; }); $(".price", d).textContent = money(C.unit({ id: id, o: o })); });
     f.addEventListener("submit", function (e) { e.preventDefault(); d.close(); act.go(o); });
   };
