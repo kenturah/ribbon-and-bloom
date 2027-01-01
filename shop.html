@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop gifts, flowers and balloons | Ribbon &amp; Bloom</title>
+<meta name="description" content="Flowers, balloons, perfume, jewellery, flasks, home comforts and more. Buy one thing or put it in a box.">
+<meta property="og:title" content="Shop gifts, flowers and balloons | Ribbon &amp; Bloom">
+<meta property="og:description" content="Flowers, balloons, perfume, jewellery, flasks, home comforts and more. Buy one thing or put it in a box.">
+<meta property="og:image" content="assets/img/scenes/hero-ribbon.webp">
+<meta name="theme-color" content="#A62B30">
+<link rel="icon" href="assets/img/brand/favicon.png">
+<link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="shop">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main">
+<section class="titlebar"><div class="wrap"><h1 id="h">Shop everything</h1><p>Buy one thing on its own, or put it in a box. <span id="n" aria-live="polite"></span></p></div></section>
+<section><div class="wrap">
+  <div class="tools"><label class="search" data-icon="search"><span class="sr">Search the shop</span><input id="q" type="search" placeholder="Search the shop"></label><div class="row" style="flex-wrap:nowrap"><label><span class="sr">Who it’s for</span><select id="who"></select></label><label><span class="sr">Sort</span><select id="sort"><option value="">Our order</option><option value="up">Price, low to high</option><option value="down">Price, high to low</option></select></label></div></div>
+  <div class="chips scrollx" id="cats" role="group" aria-label="Category" style="margin-bottom:28px"></div>
+  <div class="grid" id="grid"></div>
+  <div class="none" id="none" hidden><p>Nothing matches that yet.</p><button class="btn line" id="reset" style="margin-top:18px">Show everything</button></div>
+</div></section>
+<style>@media(max-width:760px){.tools{grid-template-columns:1fr}.tools .row label{flex:1}}.tools select{min-width:150px}</style>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/config.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/site.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>
